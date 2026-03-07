@@ -1,5 +1,5 @@
 {
-  "name": "git-ai-report",
+  "name": "git-report",
   "version": "1.0.0",
   "description": "",
   "main": "src/index.js",
@@ -10,5 +10,9 @@
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "type": "module"
+  "type": "module",
+  "dependencies": {
+    "colorette": "^2.0.20",
+    "node-llama-cpp": "^3.17.1"
+  }
 }
