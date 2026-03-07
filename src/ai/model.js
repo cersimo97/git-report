@@ -1,25 +1,31 @@
 import { fileURLToPath } from 'node:url'
 import path from 'node:path'
 import os from 'node:os'
-import { getLlama, LlamaChatSession } from 'node-llama-cpp'
-import { yellow } from 'colorette'
+import { getLlama, LlamaChatSession, LlamaLogLevel } from 'node-llama-cpp'
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url))
+/**
+ * Loads the LLM and returns a Llama ChatSession object
+ * @param {string} modelName - Name of the LLM to load
+ * @returns {Promise.<LlamaChatSession>} ChatSession object
+ */
+async function getSession(modelName = 'phi3-mini.gguf') {
+  const __dirname = path.dirname(fileURLToPath(import.meta.url))
 
-const llama = await getLlama()
+  const llama = await getLlama({ logLevel: LlamaLogLevel.disabled })
 
-console.log(yellow('Loading LLM...'))
-const model = await llama.loadModel({
-  modelPath: path.join(__dirname, '..', '..', 'models', 'phi3-mini.gguf'),
-})
-console.log(yellow('LLM loaded!'))
+  const model = await llama.loadModel({
+    modelPath: path.join(__dirname, '..', '..', 'models', modelName),
+  })
 
-const context = await model.createContext({
-  threads: os.cpus().length,
-})
+  const context = await model.createContext({
+    threads: os.cpus().length,
+  })
 
-const session = new LlamaChatSession({
-  contextSequence: context.getSequence(),
-})
+  const session = new LlamaChatSession({
+    contextSequence: context.getSequence(),
+  })
 
-export default session
+  return session
+}
+
+export default getSession
