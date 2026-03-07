@@ -9,8 +9,9 @@ describing the work done that day.
 Rules:
 - no technical noise
 - focus on purpose
-- one sentence
+- one short sentence
 - professional tone
+- no out of the path, only essential points
 
 Commits:
 ${list}
