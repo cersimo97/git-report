@@ -6,6 +6,10 @@ import saveMarkdownReport from './report/saveMarkdownReport.js'
 import getSession from './ai/model.js'
 import ora from 'ora'
 import { green } from 'colorette'
+import showWelcomeMessage from './ui/showWelcomeMessage.js'
+
+// Showing welcome message
+showWelcomeMessage()
 
 // Getting logs from Git
 const spinner = ora('Retrieving commits...').start()
