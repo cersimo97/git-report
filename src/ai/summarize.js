@@ -1,4 +1,6 @@
-async function summarizeCommits(session, commits) {
+import { LlamaChatSession } from 'node-llama-cpp'
+
+async function summarize(session, commits) {
   const list = commits.map(c => `- ${c}`).join('\n')
 
   const prompt = `You are summarizing git commits into a work log.
@@ -23,4 +25,20 @@ Summary:
   return res.trim()
 }
 
-export default summarizeCommits
+/**
+ * Create a summary for each date in `commitsGroupedByDate`
+ * @param {LlamaChatSession} session - LLM Llama Chat session
+ * @param {import("../types/CommitsArray.js").CommitsArray} commitsGroupedByDate - Object with all commits grouped by date
+ * @returns {Promise<Map<string, string>>} Summaries mapped by date
+ */
+export async function summarizeCommits(session, commitsGroupedByDate) {
+  // Map each date with a summary
+  const summariesByDate = new Map()
+
+  for (const [date, commits] of Object.entries(commitsGroupedByDate)) {
+    const summary = await summarize(session, commits)
+    summariesByDate.set(date, summary)
+  }
+
+  return summariesByDate
+}
