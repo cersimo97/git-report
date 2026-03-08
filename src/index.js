@@ -6,6 +6,7 @@ import saveMarkdownReport from './report/saveMarkdownReport.js'
 import getSession from './ai/model.js'
 import showWelcomeMessage from './ui/showWelcomeMessage.js'
 import { runTask } from './ui/utils.js'
+import savePDFReport from './report/savePDFReport.js'
 
 // Showing welcome message
 showWelcomeMessage()
@@ -31,7 +32,8 @@ const summariesByDate = await runTask(
   { color: 'magenta' },
 )
 
-// Saving report in a Markdown file
-await runTask('Generating report file', () =>
-  saveMarkdownReport(summariesByDate),
-)
+// Saving report in Markdown and PDF files
+await runTask('Generating report files', async () => {
+  await saveMarkdownReport(summariesByDate)
+  await savePDFReport(summariesByDate)
+})
